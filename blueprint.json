@@ -1,0 +1,18 @@
+{
+	"$schema": "https://playground.wordpress.net/blueprint-schema.json",
+	"meta": {
+		"title": "MomentumFit – Testinstallation",
+		"description": "Theme und Plugin der MomentumFit-Website mit Grundinhalten. Läuft nur im eigenen Browser.",
+		"author": "MomentumFit"
+	},
+	"landingPage": "/",
+	"preferredVersions": { "php": "8.3", "wp": "latest" },
+	"features": { "networking": false },
+	"login": true,
+	"steps": [
+		{ "step": "installTheme", "themeData": { "resource": "url", "url": "https://raw.githubusercontent.com/berliner-luft/momentumfit-test/main/momentumfit-theme.zip" }, "options": { "activate": true } },
+		{ "step": "installPlugin", "pluginData": { "resource": "url", "url": "https://raw.githubusercontent.com/berliner-luft/momentumfit-test/main/momentumfit-core.zip" }, "options": { "activate": true } },
+		{ "step": "setSiteOptions", "options": { "blogname": "MomentumFit", "blog_public": "0" } },
+		{ "step": "runPHP", "code": "<?php require '/wordpress/wp-load.php'; mf_seed_run( false );" }
+	]
+}
